@@ -1,0 +1,186 @@
+{
+  "baseline_memories": [
+    {
+      "raw_content": "Auth Service uses PostgreSQL 16 in production",
+      "source_name": "Infrastructure Registry",
+      "source_type": "official_pipeline",
+      "reliability": 0.94,
+      "is_verified": true,
+      "context": "production",
+      "event_timestamp": "2026-10-01T09:00:00",
+      "tags": ["database", "auth"]
+    },
+    {
+      "raw_content": "Payment API runs on port 8080 in staging",
+      "source_name": "Kubernetes Ingress Sync",
+      "source_type": "system_api",
+      "reliability": 0.88,
+      "is_verified": true,
+      "context": "staging",
+      "event_timestamp": "2026-10-05T14:30:00",
+      "tags": ["network", "payments"]
+    },
+    {
+      "raw_content": "Cache Node status is healthy",
+      "source_name": "Prometheus Monitor",
+      "source_type": "monitoring_agent",
+      "reliability": 0.91,
+      "is_verified": true,
+      "context": "production",
+      "event_timestamp": "2026-10-10T08:15:00",
+      "tags": ["cache", "health"]
+    },
+    {
+      "raw_content": "ML Inference Gateway owner is Dr. Ananya Rao",
+      "source_name": "Engineering Directory",
+      "source_type": "documentation",
+      "reliability": 0.85,
+      "is_verified": true,
+      "context": "global",
+      "event_timestamp": "2026-10-12T11:00:00",
+      "tags": ["ownership", "ml"]
+    },
+    {
+      "raw_content": "Gateway Proxy runs Python 3.11",
+      "source_name": "Team Slack Note",
+      "source_type": "user_input",
+      "reliability": 0.52,
+      "is_verified": false,
+      "context": "global",
+      "event_timestamp": "2026-10-08T10:00:00",
+      "tags": ["runtime"]
+    },
+    {
+      "raw_content": "Gateway Proxy runs Python 3.11.9",
+      "source_name": "Release Audit Bot",
+      "source_type": "monitoring_agent",
+      "reliability": 0.90,
+      "is_verified": true,
+      "context": "global",
+      "event_timestamp": "2026-10-15T10:00:00",
+      "tags": ["runtime", "patch"]
+    }
+  ],
+  "demo_scenarios": [
+    {
+      "id": "scenario_1",
+      "title": "Scenario 1: Version Upgrade (REPLACE)",
+      "description": "Server A upgrades from Python 3.10 to verified Python 3.12. Older memory is preserved as SUPERSEDED with a closed validity window.",
+      "expected_outcome": "REPLACE",
+      "steps": [
+        {
+          "raw_content": "Server A runs Python 3.10",
+          "source_name": "Ops Telemetry Agent",
+          "source_type": "monitoring_agent",
+          "reliability": 0.90,
+          "is_verified": true,
+          "event_timestamp": "2026-11-01T10:00:00"
+        },
+        {
+          "raw_content": "Server A runs Python 3.12",
+          "source_name": "CI/CD Release Pipeline",
+          "source_type": "official_pipeline",
+          "reliability": 0.95,
+          "is_verified": true,
+          "event_timestamp": "2026-11-15T12:00:00"
+        }
+      ]
+    },
+    {
+      "id": "scenario_2",
+      "title": "Scenario 2: Multi-Entity Isolation (COEXIST)",
+      "description": "Server A runs Python 3.10 while Server B runs Python 3.12. Distinct entities do not conflict and remain active together.",
+      "expected_outcome": "COEXIST",
+      "steps": [
+        {
+          "raw_content": "Server A runs Python 3.10",
+          "source_name": "Ops Telemetry Agent",
+          "source_type": "monitoring_agent",
+          "reliability": 0.90,
+          "is_verified": true,
+          "event_timestamp": "2026-11-01T10:00:00"
+        },
+        {
+          "raw_content": "Server B runs Python 3.12",
+          "source_name": "Ops Telemetry Agent",
+          "source_type": "monitoring_agent",
+          "reliability": 0.90,
+          "is_verified": true,
+          "event_timestamp": "2026-11-02T10:00:00"
+        }
+      ]
+    },
+    {
+      "id": "scenario_3",
+      "title": "Scenario 3: Duplicate Submission (DUPLICATE DETECTION)",
+      "description": "Identical information for Server A Python 3.12 is submitted twice. The engine blocks duplicate creation and corroborates the existing memory.",
+      "expected_outcome": "DUPLICATE",
+      "steps": [
+        {
+          "raw_content": "Server A runs Python 3.12",
+          "source_name": "CI/CD Release Pipeline",
+          "source_type": "official_pipeline",
+          "reliability": 0.95,
+          "is_verified": true,
+          "event_timestamp": "2026-11-10T09:00:00"
+        },
+        {
+          "raw_content": "Server A runs Python 3.12",
+          "source_name": "Health Check Cron",
+          "source_type": "monitoring_agent",
+          "reliability": 0.90,
+          "is_verified": true,
+          "event_timestamp": "2026-11-10T09:05:00"
+        }
+      ]
+    },
+    {
+      "id": "scenario_4",
+      "title": "Scenario 4: Context Isolation (COEXIST)",
+      "description": "Server A runs Python 3.10 in Production and Python 3.12 in Development. Different contexts allow both memories to remain active.",
+      "expected_outcome": "COEXIST",
+      "steps": [
+        {
+          "raw_content": "In Production, Server A runs Python 3.10",
+          "source_name": "Prod Deploy Pipeline",
+          "source_type": "official_pipeline",
+          "reliability": 0.95,
+          "is_verified": true,
+          "event_timestamp": "2026-11-05T08:00:00"
+        },
+        {
+          "raw_content": "In Development, Server A runs Python 3.12",
+          "source_name": "Dev Container Registry",
+          "source_type": "system_api",
+          "reliability": 0.88,
+          "is_verified": true,
+          "event_timestamp": "2026-11-05T08:30:00"
+        }
+      ]
+    },
+    {
+      "id": "scenario_5",
+      "title": "Scenario 5: Unreliable Contradiction (REJECT)",
+      "description": "Verified Server A Python 3.12 is challenged by an unverified low-reliability claim of Python 3.8. Engine rejects the claim and preserves audit proof.",
+      "expected_outcome": "REJECT",
+      "steps": [
+        {
+          "raw_content": "Server A runs Python 3.12",
+          "source_name": "CI/CD Release Pipeline",
+          "source_type": "official_pipeline",
+          "reliability": 0.95,
+          "is_verified": true,
+          "event_timestamp": "2026-11-20T10:00:00"
+        },
+        {
+          "raw_content": "Server A runs Python 3.8",
+          "source_name": "Unverified Chat Rumor",
+          "source_type": "unverified_claim",
+          "reliability": 0.25,
+          "is_verified": false,
+          "event_timestamp": "2026-11-20T10:15:00"
+        }
+      ]
+    }
+  ]
+}
