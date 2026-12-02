@@ -108,8 +108,9 @@ MemoryMesh-SNH26/
 ## 5. Installation & Setup Steps (Windows PowerShell)
 
 ```powershell
-# 1. Open PowerShell and navigate to the project folder
-cd "C:\Users\SONI KUMARI\.gemini\antigravity\scratch\MemoryMesh-SNH26"
+# 1. Clone the repository (or open the project folder) and enter it
+git clone <repository-url>
+cd MemoryMesh-SNH26
 
 # 2. (Optional) Create and activate a virtual environment
 python -m venv .venv
@@ -124,7 +125,7 @@ pip install -r requirements.txt
 ## 6. How to Run the Application
 
 ```powershell
-cd "C:\Users\SONI KUMARI\.gemini\antigravity\scratch\MemoryMesh-SNH26"
+cd MemoryMesh-SNH26
 python -m streamlit run app.py
 ```
 
@@ -135,7 +136,7 @@ Then open `http://localhost:8501` in your browser.
 ## 7. How to Run Automated Tests
 
 ```powershell
-cd "C:\Users\SONI KUMARI\.gemini\antigravity\scratch\MemoryMesh-SNH26"
+cd MemoryMesh-SNH26
 python -m pytest -v
 ```
 
